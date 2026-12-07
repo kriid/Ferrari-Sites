@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap');
+
+:root {
+    --red: #da291c;
+    --yellow: #fff200;
+    --black: #000;
+    --graphite: #181818;
+    --line: #2c2c2c;
+    --text: #f5f5f5;
+    --muted: #a3a3a3;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--black);
+    color: var(--text);
+    font: 400 1.05rem/1.7 'Barlow', system-ui, sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+a:focus-visible,
+.button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 5%;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    padding-left: 12px;
+    border-left: 5px solid var(--yellow);
+    color: #fff;
+    font: 800 1.5rem/1 var(--display);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.links a {
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text);
+    font: 600 1.05rem var(--display);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: border-color 0.2s;
+}
+
+.links a:hover,
+.links a.active {
+    border-color: var(--red);
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 34px;
+    border: 2px solid var(--red);
+    background: var(--red);
+    color: #fff;
+    font: 600 1.1rem var(--display);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.button:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+}
+
+.button.ghost {
+    border-color: #fff;
+    background: transparent;
+}
+
+.button.ghost:hover {
+    background: #fff;
+    color: #000;
+}
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 160px 5% 9vh;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.92)), url('images/ferrari-logo.jpg') center / cover #1a1a1a;
+}
+
+.hero::before {
+    content: '';
+    width: 88px;
+    height: 8px;
+    margin-bottom: 28px;
+    background: var(--yellow);
+}
+
+.hero h1 {
+    max-width: 10ch;
+    font-size: clamp(4rem, 14vw, 11rem);
+    line-height: 0.88;
+}
+
+.hero p {
+    max-width: 34rem;
+    margin: 28px 0 36px;
+    color: #ddd;
+    font-size: 1.25rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero > * {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero h1 { animation-delay: 0.1s; }
+.hero p { animation-delay: 0.25s; }
+.hero .actions { animation-delay: 0.4s; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 150px 5% 70px;
+}
+
+.page h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1;
+}
+
+.page h1::after {
+    content: '';
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin-top: 18px;
+    background: var(--red);
+}
+
+.lead {
+    max-width: 40rem;
+    margin: 24px 0 28px;
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+.models {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+    list-style: none;
+}
+
+.models li {
+    padding: 6px 16px;
+    border: 1px solid var(--line);
+    font-weight: 600;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 40px 0 48px;
+}
+
+.models + .gallery {
+    margin-top: 0;
+}
+
+.car-card {
+    overflow: hidden;
+    border-bottom: 4px solid var(--line);
+    background: var(--graphite);
+    transition: border-color 0.3s;
+}
+
+.car-card:hover {
+    border-color: var(--red);
+}
+
+.car-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #262626;
+    transition: transform 0.6s;
+}
+
+.car-card:hover img {
+    transform: scale(1.06);
+}
+
+.car-card span {
+    display: block;
+    padding: 16px 18px;
+    font: 600 1.3rem var(--display);
+    letter-spacing: 0.03em;
+}
+
+.storia-card {
+    max-width: 760px;
+    margin: 40px 0 0;
+    padding: clamp(24px, 4vw, 44px);
+    border-top: 5px solid var(--red);
+    background: var(--graphite);
+}
+
+.storia-card h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.05;
+}
+
+.storia-card p {
+    color: #d0d0d0;
+    line-height: 1.85;
+}
+
+footer {
+    padding: 28px 5%;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .nav { justify-content: center; }
+    .page { padding-top: 170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,30 @@
+Analisi funzionale
+Scopo e utenti
+
+Il sito è una vetrina informativa per gli appassionati Ferrari, con un solo tipo di utente: il visitatore. Non ci sono login, form, database né JavaScript. I contenuti sono scritti direttamente nell’HTML e l’utente può solo leggere e navigare.
+
+Funzioni per pagina
+Pagina	Contenuto	Funzioni
+index.html	Titolo, frase di benvenuto	Due pulsanti verso Ferrari famose e La storia
+famose.html	Elenco di 4 modelli (250 GTO, F40, Enzo, LaFerrari) e galleria con 4 card	Pulsante “Torna alla home”
+storiche.html	Galleria con 4 monoposto (F310, F2000, F2004, SF26)	Solo consultazione
+storia.html	Due schede di testo: Enzo Ferrari e la storia della macchina	Solo lettura
+Requisiti funzionali
+RF1 Navigazione globale: ogni pagina mostra la stessa navbar con Home, Famose, Storiche e La Storia. Il marchio riporta alla home.
+RF2 Pagina attiva: il link della pagina in cui ti trovi è sottolineato in rosso.
+RF3 Gallerie: le card si dispongono da sole in griglia, con colonne di almeno 240px. Passando con il mouse sopra una card, l’immagine si ingrandisce e il bordo diventa rosso.
+RF4 Percorsi rapidi: la home ha due pulsanti verso le pagine principali e famose.html ha il ritorno alla home.
+RF5 Lettura: i testi di storia.html stanno in schede con larghezza massima di 760px.
+Requisiti non funzionali
+Area	Come è coperta
+Responsive	La navbar va a capo e le gallerie si adattano. Sui telefoni la hero e le pagine hanno più spazio sotto la navbar
+Accessibilità	lang="it", testi alternativi sulle immagini, focus da tastiera giallo e visibile, animazioni disattivate se il sistema lo chiede
+Prestazioni	Nessun JavaScript e un solo CSS. Il peso maggiore è nelle immagini
+Compatibilità	Serve un browser recente per aspect-ratio, svh e backdrop-filter
+Dipendenze esterne	Solo Google Fonts (Barlow). Senza internet si usa un font di ripiego
+Manutenzione	Navbar e footer sono copiati in tutti e 4 i file, quindi una modifica va fatta 4 volte
+Dati e risorse
+
+Servono 9 immagini nella cartella images/: ferrari-logo.jpg (sfondo della home), ferrari-250-gto.jpg, f40.jpg, enzo.jpg,
+la-ferrari.jpg, ferrari 315t.jpg, ferrari f2000.jpg, ferrari (f2004).jpg e sf26.jpg. Se un’immagine manca, 
+la card mostra un riquadro grigio con il nome.
